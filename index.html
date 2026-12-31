@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#04070f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>2027 跨年慢直播 · 滨江高空机位</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="state-splash">
+    <main id="stage" aria-label="2027 跨年慢直播画面">
+      <!-- Visual & Canvas Layers -->
+      <canvas id="fallback-skyline" class="layer media-layer" aria-hidden="true"></canvas>
+      <img id="bg-blackout" class="layer media-layer" src="./assets/bg-blackout.jpg" alt="" draggable="false">
+      <img id="bg-normal" class="layer media-layer" src="./assets/bg-normal.jpg" alt="" draggable="false">
+      <div id="bg-pulse" class="layer" aria-hidden="true"></div>
+      <video
+        id="blackout-video"
+        class="layer media-layer"
+        src="./assets/blackout.mp4"
+        playsinline
+        webkit-playsinline="true"
+        x5-playsinline="true"
+        preload="auto"
+      ></video>
+      <div id="glitch-overlay" class="layer" aria-hidden="true"></div>
+      <canvas id="fireworks-canvas" class="layer canvas-layer" aria-hidden="true"></canvas>
+      <canvas id="crack-canvas" class="layer canvas-layer" aria-hidden="true"></canvas>
+
+      <!-- Unified Cinema Lens: Film Grain & Viewfinder Corners -->
+      <div class="layer film-grain" aria-hidden="true"></div>
+      <div class="viewfinder-frame" aria-hidden="true">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+      </div>
+
+      <!-- Stage 1: Card-less Cinema Broadcast Splash -->
+      <section id="splash-screen" aria-label="进入慢直播">
+        <header class="splash-header">
+          <span class="splash-header-dot" aria-hidden="true"></span>
+          <span class="splash-header-meta">4K 60FPS · NTP ATOMIC SYNC · CAM-04</span>
+        </header>
+
+        <div class="splash-hero">
+          <h1 class="splash-title">滨江高空跨年慢直播</h1>
+          <div class="splash-divider" aria-hidden="true"></div>
+          <p class="splash-subtitle">实时授时同步 · 静候 2027 零点时刻</p>
+          <div id="splash-mode-badge" class="mode-badge hidden"></div>
+        </div>
+
+        <footer class="splash-footer">
+          <button id="btn-enter" type="button">点击进入 2027 跨年慢直播</button>
+          <p class="splash-note">建议开启声音 · 获得完整沉浸体验</p>
+        </footer>
+      </section>
+
+      <!-- Stage 2 / 3 / 4: Official Live Broadcast HUD -->
+      <section id="live-hud" aria-label="直播状态与倒计时">
+        <header class="hud-topbar">
+          <div class="hud-left">
+            <div id="live-badge" role="button" tabindex="0" aria-label="LIVE">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="live-text" class="live-text">LIVE</span>
+            </div>
+            <div class="cam-meta">
+              <span id="cam-label">CAM-04 | 滨江高空机位</span>
+              <span id="sync-label">国家标准授时同步中</span>
+              <span id="telemetry-line">29°33'N 106°34'E · 18.4 Mbps · 4K 60fps</span>
+            </div>
+          </div>
+          <div class="hud-tz" aria-label="北京时间">BJT UTC+8</div>
+        </header>
+
+        <div id="countdown-block" aria-live="polite">
+          <div id="countdown-time" data-text="00:00:10">00:00:10</div>
+          <div id="countdown-sub">距离 2027 年还有</div>
+        </div>
+      </section>
+
+      <!-- Stage 4: Emergency Alert System (EAS) Signal Hijack -->
+      <section id="horror-alert" role="alert" aria-live="assertive">
+        <span class="eas-tick eas-tl" aria-hidden="true"></span>
+        <span class="eas-tick eas-tr" aria-hidden="true"></span>
+        <span class="eas-tick eas-bl" aria-hidden="true"></span>
+        <span class="eas-tick eas-br" aria-hidden="true"></span>
+        <div class="horror-eas-bar">EAS // EMERGENCY CHRONO ALERT</div>
+        <div class="horror-header">【系统异常】时间发生断裂 · 年份跳转失败</div>
+        <div id="alert-time-readout">当前时间：2026/12/31 -00:00:01</div>
+        <div class="horror-main">你被困在了 2026 年</div>
+      </section>
+
+      <!-- Stage 5: Precision Time-Anchor Repair Gauge -->
+      <section id="game-hud" aria-label="破局进度">
+        <div id="game-prompt">检测到时间锚点滞留！疯狂点击屏幕，砸碎 2026 牢笼，抢回 2027！</div>
+        <div class="gauge-shell">
+          <div class="gauge-scale">
+            <span class="gauge-year">2026</span>
+            <span id="progress-percent">0%</span>
+            <span class="gauge-year gauge-year-target">2027</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 6: Champagne-Gold Serif Title & Collector's Ticket-Stub Battle Report -->
+      <section id="victory-overlay" aria-label="2027 新年快乐">
+        <div class="victory-header">
+          <h1 id="victory-title">2027 新年快乐！</h1>
+          <p id="victory-subtitle">已成功击碎时间循环！所有遗憾与水逆已锁死在 2026，欢迎登陆 2027</p>
+        </div>
+
+        <article id="report-card" aria-label="2027 登陆凭证">
+          <div class="ticket-header">
+            <span class="ticket-brand">2027 登陆凭证</span>
+            <span id="report-serial">NO. 2027-0001</span>
+          </div>
+
+          <div class="ticket-rank-row">
+            <div id="report-rank">破壁先锋</div>
+          </div>
+
+          <div class="ticket-stats">
+            <div class="stat-cell">
+              <span class="stat-label">突围耗时</span>
+              <div class="stat-value">
+                <strong id="report-duration">0.0</strong><span>s</span>
+              </div>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">狂点次数</span>
+              <div class="stat-value">
+                <strong id="report-taps">0</strong><span>次</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-divider" aria-hidden="true"></div>
+
+          <p class="report-copy">已亲手砸碎 2026 时间循环</p>
+          <div class="report-stamp">水逆锁死 2026 · 2027 万事胜意</div>
+
+          <div class="report-actions">
+            <button id="btn-save-poster" type="button">保存 2027 纪念海报</button>
+            <div class="report-actions-secondary">
+              <button id="btn-dismiss-report" type="button">自由放烟花</button>
+              <button id="btn-replay" type="button">再玩一次</button>
+            </div>
+          </div>
+        </article>
+
+        <div id="freeplay-bar" class="hidden" aria-label="自由烟花控制栏">
+          <span class="freeplay-hint">点击夜空任意位置放烟花</span>
+          <div class="freeplay-actions">
+            <button id="btn-show-report" type="button">查看凭证</button>
+            <button id="btn-replay-mini" type="button">再玩一次</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Poster Preview Modal -->
+      <section id="poster-modal" class="hidden" role="dialog" aria-modal="true" aria-label="2027 纪念海报预览">
+        <div class="poster-modal-inner">
+          <div class="poster-frame">
+            <img id="poster-preview-img" alt="2027 纪念海报" draggable="false">
+          </div>
+          <p class="poster-hint">长按图片保存，或点击下方下载</p>
+          <div class="poster-actions">
+            <button id="btn-download-poster" type="button">下载高清海报</button>
+            <button id="btn-close-poster" type="button">关闭</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/vfx.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
